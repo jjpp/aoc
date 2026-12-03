@@ -5,9 +5,6 @@ import re
 
 ls = [l.strip() for l in sys.stdin]
 
-def nums(l):
-    return list(map(int, re.findall("-?\\d+", l)))
-
 X = len(ls)
 Y = len(ls[0])
 Z = max(X, Y)
