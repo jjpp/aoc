@@ -19,7 +19,7 @@ for x in range(X):
         if g[x, y] == '.':
             check.add( (x, y) )
 
-print(check)
+#print(check)
 
 for x in range(X):
     g[x, -1] = g[x, Y] = '#'
@@ -41,13 +41,13 @@ def recheck(n):
     return [dd[i] for i in range(4) if n[i] == '.']
 
 def fix(n):
-    print("fix", n)
+    #print("fix", n)
     if re.match(".?#.?#.?#", n):
-        print(' 3 #')
+        #print(' 3 #')
         return '#'
 
     if re.match(".?\\..?\\..?\\.", n):
-        print(' 3 .')
+        #print(' 3 .')
         return '.'
 
     if re.match("c.?c.?c", n):
@@ -64,7 +64,7 @@ def fix(n):
     }
 
     fs = [ms[m] for m in ms if re.match(n, m)]
-    print("found:", fs)
+    #print("found:", fs)
     if len(fs) == 1:
         return fs[0]
     elif len(fs) > 0:
@@ -81,7 +81,7 @@ def printgrid(c = None):
 
 while len(check) > 0:
     c = list(check)[0]
-    print("checking", c, g[c])
+    #print("checking", c, g[c])
     check.remove(c)
     if g[c] != '.':
         continue
@@ -93,10 +93,10 @@ while len(check) > 0:
     if f != g[c]:
         g[c] = f
         for d in recheck(n):
-            print("readding", d)
+            #print("readding", d)
             check.add( (c[0] + d[0], c[1] + d[1]) )
 
-printgrid()
+#printgrid()
 
 cost = 0
 costs = { '|': 2, '-': 3, 'F': 5, '7': 7, 'L': 11, 'J': 13, '#': 0, '.': 0 }

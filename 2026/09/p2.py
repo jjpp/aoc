@@ -1,5 +1,7 @@
 #!/usr/bin/python3
 
+# this code works but took 88min. 
+
 import sys
 import re
 from copy import deepcopy
