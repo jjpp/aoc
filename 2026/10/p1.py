@@ -38,9 +38,9 @@ def solve_group(grp):
         for y in range(Y):
             if g[x][y] == 'S':
                 shelters += dist[x, y]
-                print("shelter at ", x, y, dist[x, y])
+                # print("shelter at ", x, y, dist[x, y])
 
-    print("group:", shelters)
+    # print("group:", shelters)
 
     return shelters
     

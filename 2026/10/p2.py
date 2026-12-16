@@ -1,13 +1,13 @@
 #!/usr/bin/python3
 
+# this is a slow one. and needs a lot of memory. 
+# took 5m15s CPU time on an 5yo i7 laptop. 
+
 import sys
 import re
 from queue import PriorityQueue
 
 ls = [l.strip() for l in sys.stdin]
-
-def nums(l):
-    return list(map(int, re.findall("-?\\d+", l)))
 
 groups = "\n".join(ls).split("\n\n")
 ds = [(0, 1), (1, 0), (-1, 0), (0, -1)]
@@ -35,7 +35,6 @@ def solve_group(grp):
 
     robots = tuple([(x, y) for x in range(X) for y in range(Y) if g[x][y] == '@'])
     shelters = tuple([(x, y) for x in range(X) for y in range(Y) if g[x][y] == 'S'])
-    ssum = 0
 
     rdist = dist
     dist = {}
@@ -45,17 +44,14 @@ def solve_group(grp):
     q.put( (0, orig_sd, robots) )
     print([rdist[r] for r in robots])
 
-    best = 9999999
     lastd = None
     while not q.empty():
         (d, sd, ps) = q.get()
         if ps in dist and dist[ps] < d:
             continue
         dist[ps] = d
-        if d + sd > orig_sd * 1.1:
+        if d + sd > orig_sd * 1.1: # 1.1 seemed to still give an answer.. 
             continue
-        #if d > sd * 2:
-        #    continue
         if d != lastd:
             print(d, sd, q.qsize())
             lastd = d
