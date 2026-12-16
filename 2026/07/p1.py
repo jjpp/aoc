@@ -22,7 +22,7 @@ for l in ls:
     else:
         print("Unknown line format:", l)
 
-print(p)
+#print(p)
 
 stack = []
 def resolve(target):
@@ -33,7 +33,7 @@ def resolve(target):
         stack.append(target)
 
     while len(stack) > 0:
-        print(stack)
+        #print(stack)
         t = stack.pop()
         if p[t][0] == 'abs':
             continue
@@ -61,9 +61,3 @@ def resolve(target):
 resolve('SHOVEL')
 print(f"{p['SHOVEL'][1]},{p['SHOVEL'][2]}")
 
-g = {}
-for k in p:
-    if p[k][0] == 'abs':
-        g[p[k][1], p[k][2]] = 1
-
-print(sorted(g.keys()))

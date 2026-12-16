@@ -41,7 +41,8 @@ for l in ls:
 
 print(sys.check())
 m = sys.model()
-for k in sorted(v.keys()): #  ['SHOVEL', 'X']:
-    print(k, ":", m[v[k][0]], m[v[k][1]])
+#for k in sorted(v.keys()):
+for k in ['SHOVEL', 'X']:
+    print(k, f": {m[v[k][0]]},{m[v[k][1]]}")
 
 
